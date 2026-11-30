@@ -43,11 +43,10 @@ async def analyze(cv: UploadFile, job_description: str = Form(min_length=20, max
         try:
             if key not in CACHE:
                 text = await orchestrator.run_agent(f"cv_id: {cv_id}\n\nJob description:\n{job_description}") # trigger for the agents
-                start, end = text.find("{"), text.rfind("}")
-                if start < 0 or end < start:
+                start = text.find("{")
+                if start < 0:
                     raise RuntimeError("The model did not return a JSON result. Try again.")
-                text = text[start:end + 1] # keep only the JSON object, even if the model adds prose or a markdown fence
-                data = json.loads(text) # the model answers with a plain JSON (matches, score, summary, suggestions, questions)
+                data, _ = json.JSONDecoder().raw_decode(text[start:]) # the first JSON object, even if the model adds prose, a markdown fence or a repetition
                 # LLMs garble numbers when relaying them: recompute the score from the matches, deterministically.
                 matches = [RequirementMatch.model_validate(m) for m in data["matches"]] # validate each verdict (yes, no, partial)
                 data["score"] = score_service.compute_score(matches).model_dump() # 

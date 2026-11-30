@@ -8,3 +8,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
+test_data/cv_*.pdf
+!test_data/cv_clean.pdf
+!test_data/cv_injected.pdf

@@ -10,6 +10,12 @@ export default function ResultView({ report, onReset }: { report: Report; onRese
         <span className="kicker mono">RESULT</span>
         <button type="button" className="pill" onClick={onReset}>+ New analysis</button>
       </div>
+      {report.candidate_name && (
+        <section className="candidate">
+          <span className="kicker mono">CANDIDATE</span>
+          <h1 className="candidate-name">{report.candidate_name}</h1>
+        </section>
+      )}
       <section className="score-block">
         <div className="score-main">
           <span className="kicker mono">MATCH SCORE</span>

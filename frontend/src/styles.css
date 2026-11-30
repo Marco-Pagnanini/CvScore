@@ -83,3 +83,6 @@ textarea { width: 100%; padding: 20px; font: inherit; font-size: 16px; resize: v
 .glyph.partial { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
 .suggestions li { display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--hair); font-size: 18px; }
 .num { color: var(--accent); font-weight: 700; }
+
+.candidate { display: flex; flex-direction: column; gap: 6px; }
+.candidate-name { margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }

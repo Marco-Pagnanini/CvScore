@@ -2,7 +2,9 @@ services:
   backend:
     build: ./backend
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload  # restarts when a file in app/ changes
-    volumes: ["./backend/app:/app/app"]
+    volumes:
+      - ./backend/app:/app/app
+      - ./test_data:/app/test_data  # make_cv.py writes your CV here, you see it on your computer
     environment:
       WATCHFILES_FORCE_POLLING: "true"  # the reload also works on Windows and macOS shared folders
     env_file: .env

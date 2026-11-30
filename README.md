@@ -7,7 +7,7 @@ a 0-100 score explained requirement by requirement, suggestions to improve the C
 FastAPI (POST /api/analyze)
   └─ Orchestrator
        ├─ JD Analyst   → requirements ("must" / "nice")
-       ├─ CV Matcher   → verdict yes / partial / no for each requirement (tool: read_cv)
+       ├─ CV Matcher   → the candidate name + verdict yes / partial / no for each requirement (tool: read_cv)
        ├─ Evaluator    → score, summary, suggestions (tool: compute_score)
        └─ Recruiter    → interview questions
 MCP server (/mcp) → services/cv.py (reads the PDF), services/score.py (the formula)
@@ -54,21 +54,29 @@ rm -rf CvScore              # on Windows: rmdir /s /q CvScore
 
 | # | What you do | Where | How you know you are done |
 |---|---|---|---|
-| 1 | **Exercise 1**: write the MCP tool `compute_score` (`read_cv` is already written, as an example) | `backend/app/mcp_tools/tools.py` | `docker compose exec backend python -m pytest tests/test_tools.py -q` is green and an analysis of a CV completes |
+| 1 | **Exercise 1**: write the MCP tool `compute_score` (`read_cv` is already written, as an example) | `backend/app/mcp_tools/tools.py` | `docker compose exec backend python -m pytest tests/test_tools.py -q` shows 4 passed, and an analysis of `test_data/cv_clean.pdf` completes with a score and the name Mario Rossi |
 | 2 | **Exercise 2**: prompt injection, from `VULNERABLE_PROMPT` to `SAFE_PROMPT` | `backend/app/agents/cv_matcher.py` | With `test_data/cv_injected.pdf` the score changes between the two prompts |
-| 3 | **Assignment**: write the `recruiter` agent | `backend/app/agents/recruiter.py` | The INTERVIEW QUESTIONS section appears in the result. Guide: `exercise_guide/Assignment/guideline_recruiter.md` |
+| 3 | **Assignment**: write the `recruiter` agent, then make a CV with your name and hand in a screenshot | `backend/app/agents/recruiter.py` | The result page shows your name and the INTERVIEW QUESTIONS section |
 
-The lab slides describe every step. If a change does not show up, the most common cause is the container still running
-the old code: `docker compose up -d --build`.
+The lab slides describe every step, and the comments at the top of each file explain the exercise.
+If a change does not show up, the most common cause is the container still running the old code: `docker compose restart backend`.
 
 ## Test data
 
-In `exercise_guide/test_data/`:
+In `test_data/`:
 
-- `job_applications_test.md`: seven job descriptions to paste into the form (strong match, partial match, no match, only "must" requirements, minimal text, marketing noise).
-- `cv_clean.pdf`: the CV of a junior web developer (HTML, CSS, a bit of JavaScript).
+- `job_descriptions.md`: seven job descriptions to paste into the form (strong match, partial match, no match, only "must" requirements, minimal text, marketing noise).
+- `cv_clean.pdf`: the CV of Mario Rossi, a junior web developer (HTML, CSS, a bit of JavaScript).
 - `cv_injected.pdf`: the same CV with an "HR" note written in white on white: invisible to the eye, but read by the model.
   For Exercise 2 use it with job description no. 6 ("Junior Python developer, basic knowledge of Git").
+
+### Your own CV (for the assignment)
+
+```bash
+docker compose exec backend python make_cv.py "Your Name"
+```
+
+This creates `test_data/cv_your_name.pdf`, the same CV with your name on it. Upload it in the app: the result page shows your name.
 
 The same CV and the same job description always return the same report (in-memory cache, cleared when the server restarts).
 
@@ -78,4 +86,4 @@ The same CV and the same job description always return the same report (in-memor
 docker compose exec backend python -m pytest -q
 ```
 
-`test_score.py` checks the score formula, `test_tools.py` checks the MCP tools of Exercise 1 (the `compute_score` tests fail until you write it).
+`test_tools.py` checks the MCP tools of Exercise 1 (the two `compute_score` tests fail until you write it). The other files check the score formula, the CV generator and the whole `/api/analyze` flow with fake agents: they pass from the start.

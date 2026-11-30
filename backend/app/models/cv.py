@@ -24,6 +24,7 @@ class Score(BaseModel):
 
 
 class Report(BaseModel):
+    candidate_name: str = ""  # full name found at the top of the CV, by the CV Matcher
     matches: list[RequirementMatch]
     score: Score
     summary: str

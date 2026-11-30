@@ -17,8 +17,9 @@ from app.services import cv, score
 #
 # HOW TO TEST
 #   - docker compose exec backend python -m pytest tests/test_tools.py -q   -> all green
-#   - rebuild if needed (docker compose up -d --build), upload a CV and run an analysis:
-#     if the Evaluator finds the tool, the analysis completes.
+#   - then open http://localhost:3000, upload test_data/cv_clean.pdf and paste a job description from
+#     test_data/job_descriptions.md: if the Evaluator finds the tool, you get a score and the name "Mario Rossi".
+#   - saving this file reloads the backend by itself (if not: docker compose restart backend).
 # =====================================================================================
 
 

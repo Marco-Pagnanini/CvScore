@@ -28,15 +28,30 @@ from app.agents.runner import run
 # STEP 3  Replace the placeholder return in run_agent() with the call to run(...).
 #         Its first argument is the agent name shown in the live log: use "recruiter".
 #
-# HOW TO TEST
-#   - Run the app, upload a CV, paste a job description (see exercise_guide/test_data).
-#   - Done when the live log shows the "Recruiter" step finishing and the result page
-#     shows a list of interview questions.
-#   - If the app does not hot-reload your changes, stop it and start it again.
+# HOW TO TEST, AND WHAT TO HAND IN
+#   1. Make a CV with YOUR name (from the project folder):
+#        docker compose exec backend python make_cv.py "Your Name"
+#      It creates test_data/cv_your_name.pdf on your computer.
+#   2. Open http://localhost:3000, upload that PDF and paste any job description from
+#      test_data/job_descriptions.md.
+#   3. Done when the live log shows the "Recruiter" step finishing and the result page shows
+#      your name and an INTERVIEW QUESTIONS section.
+#   4. HAND IN: one screenshot of that result page, where your name, the score and the interview
+#      questions are readable. Attach it to the Google Form your teacher shared.
+#   - If the page does not change after you save: docker compose restart backend.
 #   - Saving this file restarts the server and empties its memory of past analyses, so the same
 #     CV + job description is analysed again from scratch: the score may differ slightly from your
 #     previous run. This is normal LLM variability and has nothing to do with your agent.
 # =====================================================================================
+
+# STUCK? Try to write the prompt yourself first. If you really cannot, here is a complete one:
+#
+# SYSTEM_PROMPT = (
+#     "You are the Recruiter. You receive the requirements of a job (each one 'must' or 'nice'). "
+#     "Write the questions you would ask a candidate in the job interview: between 5 and 8, most important (must) first. "
+#     "Mix technical questions on the required skills and behavioural questions on past experience. "
+#     "Questions only, no answers. Reply ONLY with a JSON array of strings. No prose."
+# )
 
 SYSTEM_PROMPT = ""  # STEP 1
 

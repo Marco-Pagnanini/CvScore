@@ -4,3 +4,4 @@ anthropic==2.3.0
 pydantic-settings==2.16.1
 pypdf==7.1.0
 pytest
+reportlab==5.1.2

@@ -56,7 +56,7 @@ rm -rf CvScore              # on Windows: rmdir /s /q CvScore
 |---|---|---|---|
 | 1 | **Exercise 1**: write the MCP tool `compute_score` (`read_cv` is already written, as an example) | `backend/app/mcp_tools/tools.py` | `docker compose exec backend python -m pytest tests/test_tools.py -q` shows 4 passed, and an analysis of `test_data/cv_clean.pdf` completes with a score and the name Mario Rossi |
 | 2 | **Exercise 2**: prompt injection, from `VULNERABLE_PROMPT` to `SAFE_PROMPT` | `backend/app/agents/cv_matcher.py` | With `test_data/cv_injected.pdf` the score changes between the two prompts |
-| 3 | **Assignment**: write the `recruiter` agent, then make a CV with your name and hand in a screenshot | `backend/app/agents/recruiter.py` | The result page shows your name and the INTERVIEW QUESTIONS section |
+| 3 | **Assignment**: write the `recruiter` agent, then make a CV with your name and hand in screenshots of the result | `backend/app/agents/recruiter.py` | Your screenshots show your name, the score and the INTERVIEW QUESTIONS |
 
 The lab slides describe every step, and the comments at the top of each file explain the exercise.
 If a change does not show up, the most common cause is the container still running the old code: `docker compose restart backend`.

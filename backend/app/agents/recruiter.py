@@ -36,8 +36,9 @@ from app.agents.runner import run
 #      Developer) from test_data/job_descriptions.md.
 #   3. Done when the live log shows the "Recruiter" step finishing and the result page shows
 #      your name and an INTERVIEW QUESTIONS section.
-#   4. HAND IN: one screenshot of that result page, where your name, the score and the interview
-#      questions are readable. Attach it to the Google Form your teacher shared.
+#   4. HAND IN: screenshots of the result page that show, readable, your name, the score and
+#      the INTERVIEW QUESTIONS (scroll the page if you need to). Attach them to the Google Form
+#      your teacher shared.
 #   - If the page does not change after you save: docker compose restart backend.
 #   - Saving this file restarts the server and empties its memory of past analyses, so the same
 #     CV + job description is analysed again from scratch: the score may differ slightly from your

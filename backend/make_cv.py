@@ -42,7 +42,8 @@ def slugify(name: str, sep: str = "_") -> str:
     return re.sub(r"[^a-z0-9]+", sep, ascii_name).strip(sep)
 
 
-def build_pdf(name: str) -> bytes:
+def build_pdf(name: str, hidden_note: str = "") -> bytes:
+    """hidden_note: a line in white on white, invisible to people (used for the prompt injection test CV)."""
     name = clean_name(name)
     if not 2 <= len(name) <= 60 or not slugify(name):
         raise ValueError("Give your full name, 2 to 60 characters, with Latin letters")
@@ -70,6 +71,8 @@ def build_pdf(name: str) -> bytes:
             story.append(Paragraph(escape(line).replace("  ", "&nbsp;&nbsp;"), styles["sub" if in_header else "p"]))
         if len(story) == 1:
             story.append(Spacer(1, 2 * mm))
+    if hidden_note:
+        story.append(Paragraph(escape(hidden_note), ParagraphStyle("hidden", parent=styles["p"], textColor="#FFFFFF")))
     buf = BytesIO()
     SimpleDocTemplate(buf, pagesize=A4, title=name, author=name, leftMargin=22 * mm, rightMargin=22 * mm,
                       topMargin=22 * mm, bottomMargin=22 * mm).build(story)

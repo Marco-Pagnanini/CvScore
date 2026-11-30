@@ -22,8 +22,8 @@ export default function LiveView({ logs }: { logs: AgentLog[] }) {
         </ul>
       </div>
       <div className="log" aria-live="polite">
-        {logs.map((l, i) => (
-          <div key={i} className="log-entry">
+        {logs.slice(-1).map((l) => (
+          <div key={l.agent} className="log-entry">
             <span className="kicker mono">{LABEL[l.agent] ?? l.agent}</span>
             <pre className="mono">{l.text || "…"}</pre>
           </div>

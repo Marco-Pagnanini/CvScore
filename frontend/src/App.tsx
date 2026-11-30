@@ -34,6 +34,7 @@ export default function App() {
     setPhase({ kind: "running" });
     try {
       await analyze(cv, jd, onEvent);
+      setPhase((p) => (p.kind === "running" ? { kind: "idle", error: "The connection closed before the result arrived. Try again." } : p));
     } catch (err) {
       setPhase({ kind: "idle", error: (err as Error).message });
     }

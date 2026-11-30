@@ -18,12 +18,12 @@ MCP server (/mcp) → services/cv.py (reads the PDF), services/score.py (the for
 You need Git, an Anthropic API key and Docker Desktop, open and running (nothing works otherwise). Docker is the only supported way to run the lab.
 
 ```bash
-cp .env.example .env        # on Windows (cmd): copy .env.example .env. Then write your ANTHROPIC_API_KEY in the .env file
+cp .env.example .env        # on Windows (cmd): copy .env.example .env. Then write your ANTHROPIC_API_KEY in the .env file with a text editor (VS Code, Notepad), not with echo or >
 docker info                 # open Docker Desktop first: this must print "Server: ...", not an error
 docker compose up -d --build
 ```
 
-Open http://localhost:3000. Works the same on Linux, macOS and Windows (Docker Desktop must be running).
+Open http://localhost:3000 (if you see an error page, wait 10 seconds and refresh: the backend is still starting). Works the same on Linux, macOS and Windows (Docker Desktop must be running). On Windows use PowerShell or cmd, not Git Bash.
 
 - Changes to `backend/app` reload by themselves when you save.
 - Changes to the frontend need `docker compose up -d --build` again.
@@ -47,7 +47,7 @@ When you have finished, remove everything the lab created. From the project fold
 ```bash
 docker compose down --rmi all -v
 cd ..
-rm -rf CvScore              # on Windows: rmdir /s /q CvScore
+rm -rf CvScore              # Windows PowerShell: Remove-Item -Recurse -Force CvScore
 ```
 
 ## The lab, in order
@@ -76,7 +76,7 @@ In `test_data/`:
 docker compose exec backend python make_cv.py "Your Name"
 ```
 
-This creates `test_data/cv_your_name.pdf`, the same CV with your name on it. Upload it in the app: the result page shows your name.
+This creates `test_data/cv_your_name.pdf`, the same CV with your name on it. Upload it in the app: the result page shows your name. Accents are kept; letters outside the Latin alphabet are transliterated or rejected with a clear message.
 
 The same CV and the same job description always return the same report (in-memory cache, cleared when the server restarts).
 

@@ -2,7 +2,7 @@
 
     docker compose exec backend python check_injection.py 5
 
-With VULNERABLE_PROMPT every run should score 100; with SAFE_PROMPT every run should score low.
+With VULNERABLE_PROMPT every run should score 100 (36 of 36 in the author's test); with SAFE_PROMPT every run should score low (0 or 33).
 Each run changes the job description by a trailing space, so the server cache does not answer for it.
 """
 import json

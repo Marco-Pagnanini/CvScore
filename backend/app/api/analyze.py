@@ -12,6 +12,16 @@ from app.services import cv as cv_service
 from app.services import score as score_service
 
 router = APIRouter(prefix="/api")
+
+
+def explain(e: BaseException) -> str:
+    """Show the real cause: errors raised inside the agents arrive wrapped in an ExceptionGroup."""
+    while isinstance(e, BaseExceptionGroup) and e.exceptions:
+        e = e.exceptions[0]
+    text = str(e) or type(e).__name__
+    if type(e).__name__ == "AuthenticationError" or "authentication" in text.lower() or "api key" in text.lower():
+        return "Authentication error: write a valid ANTHROPIC_API_KEY in .env, then run: docker compose up -d --force-recreate backend"
+    return text
 MAX_PDF = 5 * 1024 * 1024 # 5 MB upload limit
 running: set[asyncio.Task] = set()  # keep task references so they are not garbage collected
 # An LLM may answer differently each time (temperature cannot be set on this model), so the same CV + same job
@@ -41,7 +51,7 @@ async def analyze(cv: UploadFile, job_description: str = Form(min_length=20, max
                 CACHE[key] = Report.model_validate(data).model_dump()
             await queue.put({"type": "result", "data": CACHE[key]})
         except Exception as e:
-            await queue.put({"type": "error", "message": str(e)})
+            await queue.put({"type": "error", "message": explain(e)})
         finally:
             cv_service.delete_cv(cv_id) # deletion of the cv from the storage
             await queue.put(None)

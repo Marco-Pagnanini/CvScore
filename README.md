@@ -23,6 +23,8 @@ docker info                 # open Docker Desktop first: this must print "Server
 docker compose up -d --build
 ```
 
+The first start downloads and builds everything: it takes 1 to 2 minutes. The next starts take a few seconds.
+
 Open http://localhost:3000 (if you see an error page, wait 10 seconds and refresh: the backend is still starting). Works the same on Linux, macOS and Windows (Docker Desktop must be running). On Windows use PowerShell or cmd, not Git Bash.
 
 - Changes to `backend/app` reload by themselves when you save.

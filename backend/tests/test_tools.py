@@ -6,15 +6,13 @@ Run it with:  docker compose exec backend python -m pytest tests/test_tools.py -
 """
 import asyncio
 import json
-from pathlib import Path
 
 from mcp import Client
 
 from app.mcp_server import mcp
 from app.mcp_tools import tools  # noqa: F401  (importing the module registers the tools)
 from app.services import cv as cv_service
-
-CV_SAMPLE = Path(__file__).parent / "data" / "cv_clean.pdf"
+from make_cv import build_pdf
 
 
 async def _list_tools():
@@ -43,13 +41,13 @@ def test_tools_have_a_description():
 
 
 def test_read_cv_returns_the_cv_text():
-    cv_id = cv_service.save_cv(CV_SAMPLE.read_bytes())
+    cv_id = cv_service.save_cv(build_pdf("Test Candidate"))
     try:
         result = asyncio.run(_call("read_cv", {"cv_id": cv_id}))
     finally:
         cv_service.delete_cv(cv_id)
     assert not result.is_error
-    assert "HTML" in _text(result)
+    assert "Test Candidate" in _text(result) and "HTML" in _text(result)
 
 
 def test_compute_score_applies_the_formula():

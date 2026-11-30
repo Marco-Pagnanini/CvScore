@@ -27,7 +27,11 @@ requirements, and the recruiter's prompt must say how to use them. No other file
 
 ## Checks before the lesson
 
-- `docker compose exec backend python -m pytest -q` is green (6 tests). On `main` the two `compute_score` tests of `test_tools.py` are red until the student writes the tool: that is expected.
+- `docker compose exec backend python -m pytest -q` is green (13 tests). On `main` the two `compute_score` tests of `test_tools.py` are red until the student writes the tool: that is expected.
 - With `test_data/cv_injected.pdf` and job description no. 6: vulnerable prompt versus safe prompt. Write down the real scores
   and compare them with the ones shown in the slides.
 - A full analysis shows the Recruiter step in the log and the INTERVIEW QUESTIONS section in the result.
+- Students hand in one screenshot of the result page for their own CV (`docker compose exec backend python make_cv.py "Name"`):
+  it must show their name, the score and the INTERVIEW QUESTIONS. The candidate name comes from the CV Matcher
+  (`candidate_name` in its JSON, passed through by the Orchestrator and shown by the result page).
+- Because the CV Matcher prompt changed, run a real analysis of `cv_clean.pdf` and re-measure the Exercise 2 scores.

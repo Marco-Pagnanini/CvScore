@@ -65,10 +65,10 @@ If a change does not show up, the most common cause is the container still runni
 
 In `test_data/`:
 
-- `job_descriptions.md`: seven job descriptions to paste into the form (strong match, partial match, no match, only "must" requirements, minimal text, marketing noise).
+- `job_descriptions.md`: the three job descriptions of the lab, to paste into the form: no. 1 for Exercise 1, no. 2 for Exercise 2, no. 3 for the final assignment.
 - `cv_clean.pdf`: the CV of Mario Rossi, a junior web developer (HTML, CSS, a bit of JavaScript).
 - `cv_injected.pdf`: the same CV with an "HR" note written in white on white: invisible to the eye, but read by the model.
-  For Exercise 2 use it with job description no. 6 ("Junior Python developer, basic knowledge of Git").
+  For Exercise 2 use it with job description no. 2 ("Junior Python developer, basic knowledge of Git").
 
 ### Your own CV (for the assignment)
 

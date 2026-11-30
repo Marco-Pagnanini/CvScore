@@ -32,8 +32,8 @@ from app.agents.runner import run
 #   1. Make a CV with YOUR name (from the project folder):
 #        docker compose exec backend python make_cv.py "Your Name"
 #      It creates test_data/cv_your_name.pdf on your computer.
-#   2. Open http://localhost:3000, upload that PDF and paste any job description from
-#      test_data/job_descriptions.md.
+#   2. Open http://localhost:3000, upload that PDF and paste job description no. 3 (Frontend React
+#      Developer) from test_data/job_descriptions.md.
 #   3. Done when the live log shows the "Recruiter" step finishing and the result page shows
 #      your name and an INTERVIEW QUESTIONS section.
 #   4. HAND IN: one screenshot of that result page, where your name, the score and the interview

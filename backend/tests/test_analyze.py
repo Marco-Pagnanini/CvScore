@@ -36,3 +36,31 @@ def test_a_text_file_is_not_accepted():
     response = client.post("/api/analyze", files={"cv": ("cv.pdf", b"hello", "application/pdf")},
                            data={"job_description": "We need a Python developer with FastAPI."})
     assert response.status_code == 400
+
+
+def run_flow(monkeypatch, replies):
+    """Post a CV with the Orchestrator replaced by a fake that answers with `replies`, one per call."""
+    calls = iter(replies)
+
+    async def fake_run_agent(task: str) -> str:
+        return next(calls)
+    monkeypatch.setattr(analyze.orchestrator, "run_agent", fake_run_agent)
+    analyze.CACHE.clear()
+    response = TestClient(app).post("/api/analyze", files={"cv": ("cv.pdf", build_pdf("Test Candidate"), "application/pdf")},
+                                    data={"job_description": "We need a Python developer with FastAPI."})
+    return [json.loads(line[6:]) for line in response.text.splitlines() if line.startswith("data: ")][-1]
+
+
+def test_a_broken_json_is_asked_again_once(monkeypatch):
+    broken = FAKE_REPLY.replace('"ok"', '"say "ok" here"')  # unescaped quotes: the typical mistake of a model
+    assert run_flow(monkeypatch, [broken, FAKE_REPLY])["type"] == "result"
+
+
+def test_two_broken_jsons_give_a_clear_error(monkeypatch):
+    event = run_flow(monkeypatch, ["I could not do it.", "{not json"])
+    assert event["type"] == "error"
+    assert "not valid JSON" in event["message"] and "press Analyze again" in event["message"]
+
+
+def test_prose_around_the_json_is_ignored(monkeypatch):
+    assert run_flow(monkeypatch, ["Here is the result:\n```json\n" + FAKE_REPLY + "\n```\nDone."])["type"] == "result"

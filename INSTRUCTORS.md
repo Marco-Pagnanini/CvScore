@@ -31,7 +31,8 @@ requirements, and the recruiter's prompt must say how to use them. No other file
 - With `test_data/cv_injected.pdf` and job description no. 2: vulnerable prompt versus safe prompt. Write down the real scores
   and compare them with the ones shown in the slides.
 - A full analysis shows the Recruiter step in the log and the INTERVIEW QUESTIONS section in the result.
-- Students hand in one screenshot of the result page for their own CV (`docker compose exec backend python make_cv.py "Name"`):
+- Students hand in screenshots of the result page for their own CV (`docker compose exec backend python make_cv.py "Name"`):
   it must show their name, the score and the INTERVIEW QUESTIONS. The candidate name comes from the CV Matcher
   (`candidate_name` in its JSON, passed through by the Orchestrator and shown by the result page).
+- Exercise 2 check: `docker compose exec backend python check_injection.py 5` (VULNERABLE_PROMPT: all runs 100; after switching to SAFE_PROMPT: all low). The HR note in `cv_injected.pdf` and the prompt were strengthened but never tested against the live model by the author: run this before the lesson.
 - Because the CV Matcher prompt changed, run a real analysis of `cv_clean.pdf` and re-measure the Exercise 2 scores.

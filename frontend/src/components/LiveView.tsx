@@ -6,6 +6,7 @@ const LABEL: Record<string, string> = {
   recruiter: "Recruiter",
 };
 
+// The Recruiter shows up only once it has started: until the student writes it, it never runs.
 export default function LiveView({ logs }: { logs: AgentLog[] }) {
   const active = [...logs].reverse().find((l) => !l.done);
   const state = (a: string) =>
@@ -16,7 +17,7 @@ export default function LiveView({ logs }: { logs: AgentLog[] }) {
       <div>
         <span className="kicker mono">AGENTS AT WORK</span>
         <ul className="steps">
-          {AGENTS.map((a) => (
+          {AGENTS.filter((a) => a !== "recruiter" || logs.some((l) => l.agent === a)).map((a) => (
             <li key={a} className={`step ${state(a)}`}><span className="step-dot" />{LABEL[a]}</li>
           ))}
         </ul>
